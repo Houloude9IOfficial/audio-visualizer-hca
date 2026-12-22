@@ -32,6 +32,7 @@ function change() {
     document.getElementById('uploadbtn').remove();
     document.getElementById('defaultbtn').remove();
     document.getElementById('selectfiletxt').remove();
+    audio.play();
 }
 
 document.getElementById('defaultbtn').addEventListener("click", (e) => {
@@ -77,9 +78,9 @@ function draw() { // define a function called 'draw'
     ctx.fillStyle = "green";
     for (let i = 0; i < data.length*2; i++) { // loop through all frequencies in our data
         const height = (data[i] / 255) * canvas.height;
-ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
-analyzer.fftSize = 1024;
-analyzer.smoothingTimeConstant = 0.975;
+        ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+        analyzer.fftSize = 1024;
+        analyzer.smoothingTimeConstant = 0.975;
         ctx.fillRect(
             i * barWidth,
             canvas.height - height,
