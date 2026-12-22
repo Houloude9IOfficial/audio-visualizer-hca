@@ -3,92 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <title>Audio Visualizer</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <span id="fps"></span>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" src="music.flac" loop  controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
-
-    <script>
-const file = document.getElementById("file"); // file uploader
-const audio = document.getElementById("audio"); // you play audio through this
-const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
-const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
-file.onchange = () => {
-    if(!file.files.length) return;
-    audio.src = URL.createObjectURL(file.files[0]);
-}
-
-let audioCtx;
-let analyzer;
-let data;
-let frames = 0;
-let secs = 0;
-
-audio.onplay = () => { // upon playing the song
-    if (!audioCtx) { // make sure everything is only initialized once
-        audioCtx = new AudioContext(); // if the browser-audio connection doesn't exist, create it!
-
-        const source = audioCtx.createMediaElementSource(audio); // audio source
-        analyzer = audioCtx.createAnalyser();
-
-        source.connect(analyzer); // connect analyzer to the audio 
-        analyzer.connect(audioCtx.destination); // send to your speakers
-
-        analyzer.fftSize = 128; // scary fast fourier transform, the math that lets this happen
-
-        data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
-
-        draw();
-    }
-
-    audioCtx.resume();
-};
-
-function draw() { // define a function called 'draw'
-    frames++
-    analyzer.getByteFrequencyData(data);
-
-    ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
-
-    const barWidth = canvas.width / data.length; // define a bar width
-    ctx.fillStyle = "green";
-    for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
-        const height = (data[i] / 255) * canvas.height;
-ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
-analyzer.fftSize = 1024;
-analyzer.smoothingTimeConstant = 0.975;
-        ctx.fillRect(
-            i * barWidth,
-            canvas.height - height,
-            barWidth - 1,
-            height
-        ); // create one bar!
-    }
-    requestAnimationFrame(draw)
-}
-
-const fpstimeout = 100
-setInterval(async function (){
-    let startFs = Date.now();
-    let endFs = 0;
-    let fps = 0;
-    let diff = 0;
-    setTimeout(await function() {
-        endFs = Date.now();
-    diff = parseInt(endFs-startFs);
-    // console.log(buildFPS(diff, startFs, endFs, frames))
-    fps = ((frames*1000)/diff)
-    fps = Math.round((fps) * 100) / 100;
-    frames = 0;
-    document.getElementById('fps').textContent = `FPS: ${fps.toFixed(2)}`
-    }, fpstimeout)
-}, fpstimeout)
-
-function buildFPS(diff, start, end, frames) {
-    return {diff, start, end, frames}
-}
-    </script>
+    <span id="fps">Upload a file to continue</span><br>
+    <input type="file" id="file" hidden accept="audio/*" aria-label="Choose a file to upload">
+    <button id="uploadbtn" onclick="document.getElementById('file').click();">Upload</button>
+    <br>
+    <span id="selectfiletxt">No file selected</span>
+    <audio id="audio" hidden src="music.flac" loop  controls></audio><br>
+    <canvas id="canvas"  width="800" height="500"></canvas>
 </body>
+<script src="script.js"></script>
 </html>

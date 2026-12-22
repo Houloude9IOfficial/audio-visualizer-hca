@@ -1,0 +1,44 @@
+body {
+    background-color: #121212;
+    color: aliceblue;
+    text-align: center;
+    justify-content: center;
+}
+
+span {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+
+input::file-selector-button, button {
+    color: #00ffff;
+    border: 1px solid #005656;
+    background-color: #212121;
+    border-radius: 15px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    transition: all 0.3s;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 25px;
+}
+
+input::file-selector-button:hover, button:hover {
+    color: #00cfcf;
+    border: 1px solid #212121;
+
+}
+
+canvas {
+    margin: 16px auto;
+    border-radius: 15px;
+}
+
+input[type="file"] {
+    color: transparent;
+    font-size: 0px;
+}
+
+#selectfiletxt {
+    font-size: 50%;
+}
