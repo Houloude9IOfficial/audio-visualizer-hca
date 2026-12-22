@@ -42,3 +42,7 @@ input[type="file"] {
 #selectfiletxt {
     font-size: 50%;
 }
+
+#defaultbtn {
+    margin-left: 15px;
+}

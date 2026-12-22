@@ -3,14 +3,43 @@ const audio = document.getElementById("audio"); // you play audio through this
 const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
 const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
 file.onchange = () => {
+    change();
+}
+
+async function setAudioFromUrl(input, url, filename = "music.flac") {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Failed to fetch audio: ${response.status}`);
+
+  const blob = await response.blob();
+  const file = new File([blob], filename, {
+    type: blob.type || "audio/mpeg",
+  });
+
+  const dataTransfer = new DataTransfer();
+  dataTransfer.items.add(file);
+
+  input.files = dataTransfer.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+
+function change() {
     if(!file.files.length) return;
     audio.src = URL.createObjectURL(file.files[0]);
     document.getElementById('file').remove();
     document.getElementById('audio').hidden = false
     document.getElementById('fps').textContent = 'Press play to start'
     document.getElementById('uploadbtn').remove();
+    document.getElementById('defaultbtn').remove();
     document.getElementById('selectfiletxt').remove();
 }
+
+document.getElementById('defaultbtn').addEventListener("click", (e) => {
+const audio = document.getElementById('file');
+setAudioFromUrl(audio, 'music.flac', 'music.flac')
+change();
+});
+
 
 let audioCtx;
 let analyzer;
